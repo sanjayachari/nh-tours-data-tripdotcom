@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Delhi",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=delhi&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "delhi_product_ids.txt",
+    "scraped": true
+  },
+  {
+    "name": "Agra",
+    "url": "https://us.trip.com/things-to-do/list?&pagetype=city&districttype=3&sitedistid=1026&kwdfrom=assword&ext-searchpage=1",
+    "output_file": "agra_product_ids.txt",
+    "scraped": true
+  },
+  {
+    "name": "Mumbai",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=mumbai&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "mumbai_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Jaipur",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=jaipur&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "jaipur_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Goa",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=goa&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "goa_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Bangalore",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=bangalore&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "bangalore_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Kerala",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=kerala&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "kerala_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Rajasthan",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=rajasthan&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "rajasthan_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Varanasi",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=varanasi&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "varanasi_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Udaipur",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=udaipur&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "udaipur_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Rishikesh",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=rishikesh&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "rishikesh_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Jaisalmer",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=jaisalmer&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "jaisalmer_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Hyderabad",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=hyderabad&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "hyderabad_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Chennai",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=chennai&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "chennai_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Kolkata",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=kolkata&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "kolkata_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Amritsar",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=amritsar&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "amritsar_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Leh Ladakh",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=leh&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "leh_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Mysore",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=mysore&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "mysore_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Pune",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=pune&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "pune_product_ids.txt",
+    "scraped": false
+  },
+  {
+    "name": "Ahmedabad",
+    "url": "https://us.trip.com/things-to-do/list?pagetype=city&keyword=ahmedabad&pshowcode=all&kwdfrom=srch&ext-searchpage=1",
+    "output_file": "ahmedabad_product_ids.txt",
+    "scraped": false
+  }
+]
