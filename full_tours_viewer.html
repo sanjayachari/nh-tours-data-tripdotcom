@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Cities Tour Data - Trip.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .city-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+
+        .nav-btn {
+            padding: 12px 30px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .current-city {
+            font-size: 1.3rem;
+            font-weight: 700;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .tour-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tour-counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .tour-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .tour-header {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tour-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .tour-meta {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            color: #666;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .rating {
+            color: #ffc107;
+        }
+
+        .section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #eee;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .package-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .package-card:hover {
+            border-color: #667eea;
+        }
+
+        .package-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            color: #333;
+        }
+
+        .refund-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px;
+            color: #666;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .tag.highlight {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>All Cities Tour Data</h1>
+            <p>Complete tour data across all cities</p>
+            
+            <div class="city-nav">
+                <button class="nav-btn" id="prevCityBtn" onclick="prevCity()">← Previous City</button>
+                <div class="current-city" id="currentCityName">Loading...</div>
+                <button class="nav-btn" id="nextCityBtn" onclick="nextCity()">Next City →</button>
+            </div>
+            
+            <div class="tour-nav">
+                <button class="nav-btn" id="prevTourBtn" onclick="prevTour()">← Previous Tour</button>
+                <div class="tour-counter">
+                    <span>Tour:</span>
+                    <span id="currentTour">1</span> / <span id="totalTours">0</span>
+                </div>
+                <button class="nav-btn" id="nextTourBtn" onclick="nextTour()">Next Tour →</button>
+            </div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+        <div id="content"></div>
+    </div>
+
+    <script>
+        let ALL_CITIES = {};
+        let cityNames = [];
+        let currentCityIndex = 0;
+        let currentTourIndex = 0;
+
+        async function loadAllCities() {
+            const cityFiles = [
+                { name: 'delhi', files: ['delhi_tours_part1.json', 'delhi_tours_part2.json', 'delhi_tours_part3.json'] },
+                { name: 'agra', files: ['agra_tours_part1.json', 'agra_tours_part2.json', 'agra_tours_part3.json'] },
+                { name: 'mumbai', files: ['mumbai_tours.json'] },
+                { name: 'jaipur', files: ['jaipur_tours.json'] },
+                { name: 'goa', files: ['goa_tours.json'] },
+                { name: 'bangalore', files: ['bangalore_tours.json'] },
+                { name: 'kerala', files: ['kerala_tours.json'] },
+                { name: 'rajasthan', files: ['rajasthan_tours.json'] },
+                { name: 'varanasi', files: ['varanasi_tours.json'] },
+                { name: 'udaipur', files: ['udaipur_tours.json'] },
+                { name: 'rishikesh', files: ['rishikesh_tours.json'] },
+                { name: 'jaisalmer', files: ['jaisalmer_tours.json'] },
+                { name: 'hyderabad', files: ['hyderabad_tours.json'] },
+                { name: 'chennai', files: ['chennai_tours.json'] },
+                { name: 'kolkata', files: ['kolkata_tours.json'] },
+                { name: 'amritsar', files: ['amritsar_tours.json'] },
+                { name: 'leh', files: ['leh_tours.json'] },
+                { name: 'mysore', files: ['mysore_tours.json'] },
+                { name: 'ahmedabad', files: ['ahmedabad_tours.json'] }
+            ];
+
+            for (const city of cityFiles) {
+                try {
+                    let combinedData = [];
+                    for (const file of city.files) {
+                        const response = await fetch('scrap_done/' + file);
+                        const data = await response.json();
+                        combinedData = combinedData.concat(data);
+                    }
+                    ALL_CITIES[city.name] = combinedData;
+                    cityNames.push(city.name);
+                    console.log(`Loaded ${city.name}: ${combinedData.length} tours`);
+                } catch (e) {
+                    console.log('Could not load:', city.name, e);
+                }
+            }
+
+            if (cityNames.length === 0) {
+                document.getElementById('content').innerHTML = '<div class="no-data">No city data found in scrap_done/ folder</div>';
+                return;
+            }
+
+            updateUI();
+        }
+
+        function updateUI() {
+            const cityName = cityNames[currentCityIndex];
+            const cityData = ALL_CITIES[cityName];
+            
+            document.getElementById('currentCityName').textContent = cityName.charAt(0).toUpperCase() + cityName.slice(1);
+            
+            // Update city nav buttons
+            document.getElementById('prevCityBtn').disabled = currentCityIndex === 0;
+            document.getElementById('nextCityBtn').disabled = currentCityIndex === cityNames.length - 1;
+            
+            // Update tour nav buttons
+            document.getElementById('prevTourBtn').disabled = currentTourIndex === 0;
+            document.getElementById('nextTourBtn').disabled = currentTourIndex === cityData.length - 1;
+            document.getElementById('currentTour').textContent = currentTourIndex + 1;
+            document.getElementById('totalTours').textContent = cityData.length;
+            
+            // Render stats
+            renderStats();
+            
+            // Render current tour
+            renderTour(cityData[currentTourIndex]);
+        }
+
+        function renderStats() {
+            const stats = document.getElementById('stats');
+            let totalTours = 0;
+            let totalImages = 0;
+            let totalPackages = 0;
+            
+            for (const cityName of cityNames) {
+                const cityData = ALL_CITIES[cityName];
+                totalTours += cityData.length;
+                totalImages += cityData.reduce((sum, tour) => sum + (tour.images?.length || 0), 0);
+                totalPackages += cityData.reduce((sum, tour) => sum + (tour.packages?.length || 0), 0);
+            }
+
+            stats.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-value">${cityNames.length}</div>
+                    <div class="stat-label">Cities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${totalTours}</div>
+                    <div class="stat-label">Total Tours</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${totalImages}</div>
+                    <div class="stat-label">Total Images</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">${totalPackages}</div>
+                    <div class="stat-label">Total Packages</div>
+                </div>
+            `;
+        }
+
+        function prevCity() {
+            if (currentCityIndex > 0) {
+                currentCityIndex--;
+                currentTourIndex = 0;
+                updateUI();
+            }
+        }
+
+        function nextCity() {
+            if (currentCityIndex < cityNames.length - 1) {
+                currentCityIndex++;
+                currentTourIndex = 0;
+                updateUI();
+            }
+        }
+
+        function prevTour() {
+            if (currentTourIndex > 0) {
+                currentTourIndex--;
+                updateUI();
+            }
+        }
+
+        function nextTour() {
+            const cityName = cityNames[currentCityIndex];
+            const cityData = ALL_CITIES[cityName];
+            if (currentTourIndex < cityData.length - 1) {
+                currentTourIndex++;
+                updateUI();
+            }
+        }
+
+        function renderTour(tour) {
+            const content = document.getElementById('content');
+
+            if (!tour) {
+                content.innerHTML = '<div class="no-data">No tour data available</div>';
+                return;
+            }
+
+            const images = tour.images || [];
+            const title = tour.title || 'No title';
+            const packages = tour.packages || [];
+            const mainPackages = tour.main_package_infos || [];
+            const refundPolicy = tour.refund_policy || {};
+            const priceInfo = tour.price_info || {};
+            const viewTags = tour.view_tags || [];
+            const tagInfo = tour.tag_info || {};
+            const featureTags = tagInfo.featureTags || [];
+
+            const detailedInfo = tour.detailed_product_info || {};
+            const productDescription = detailedInfo.product_description || '';
+            const itinerary = detailedInfo.itinerary || {};
+            const itineraryInfos = itinerary.itineraryInfos || [];
+            const itineraryClauseInfos = detailedInfo.itinerary_clause_infos || [];
+            const priceCalendar = tour.price_calendar || {};
+            const priceCalendarPackages = priceCalendar.data?.packageInfos || [];
+
+            let highlights = [];
+            let importantNotes = [];
+            let howToUse = [];
+
+            itineraryClauseInfos.forEach(clauseGroup => {
+                if (clauseGroup.clauseInfos) {
+                    clauseGroup.clauseInfos.forEach(clause => {
+                        if (clause.code === 'ProductFeatures' && clause.title === 'Highlights') {
+                            highlights = clause.clauseContents?.flatMap(c => c.items || []) || [];
+                        } else if (clause.code === 'Attention' && clause.title === 'Important note') {
+                            importantNotes = clause.clauseInfos || [];
+                        } else if (clause.code === 'HowToUse' && clause.title === 'How to use') {
+                            howToUse = clause.clauseContents?.flatMap(c => c.items || []) || [];
+                        }
+                    });
+                }
+            });
+
+            content.innerHTML = `
+                <div class="tour-card">
+                    <div class="tour-header">
+                        <h2 class="tour-title">${title}</h2>
+                        <div class="tour-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Product ID:</span>
+                                <span>${tour.product_id || 'N/A'}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Images:</span>
+                                <span>${images.length}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Packages:</span>
+                                <span>${packages.length}</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Rating:</span>
+                                <span class="rating">${tour.average_score || 'N/A'}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${productDescription ? `
+                        <div class="section">
+                            <h3 class="section-title">Product Description</h3>
+                            <div style="line-height: 1.6; color: #333;">${productDescription}</div>
+                        </div>
+                    ` : ''}
+
+                    <div class="section">
+                        <h3 class="section-title">Image Gallery (${images.length} images)</h3>
+                        <div class="image-gallery">
+                            ${images.map((url, i) => `
+                                <div class="gallery-item">
+                                    <img src="${url}" alt="Image ${i+1}" onerror="this.parentElement.style.display='none'">
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    ${highlights.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Highlights</h3>
+                            <ul style="padding-left: 20px; line-height: 1.8;">
+                                ${highlights.map(h => `<li>${h}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+
+                    ${itineraryInfos.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Itinerary (${itineraryInfos.length} stops)</h3>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                ${itineraryInfos.map((item, i) => `
+                                    <div style="background: #f9f9f9; padding: 15px; border-radius: 10px; border-left: 4px solid #667eea;">
+                                        <div style="font-weight: 600; color: #333; margin-bottom: 5px;">
+                                            ${item.beginTime ? item.beginTime + ' - ' : ''}${item.itemName || 'Stop ' + (i+1)}
+                                        </div>
+                                        <div style="color: #666; font-size: 0.9rem;">${item.itemDesc || ''}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${importantNotes.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Important Notes</h3>
+                            <div style="display: flex; flex-direction: column; gap: 15px;">
+                                ${importantNotes.map(note => `
+                                    <div style="background: #fff3cd; padding: 15px; border-radius: 10px; border-left: 4px solid #ffc107;">
+                                        <div style="font-weight: 600; color: #856404; margin-bottom: 8px;">${note.title || 'Note'}</div>
+                                        ${note.clauseContents ? note.clauseContents.map(c => `
+                                            <div style="margin-top: 8px; color: #666;">
+                                                ${c.items ? c.items.map(item => `<div style="margin: 4px 0;">• ${item}</div>`).join('') : ''}
+                                            </div>
+                                        `).join('') : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${howToUse.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">How to Use</h3>
+                            <ul style="padding-left: 20px; line-height: 1.8;">
+                                ${howToUse.map(h => `<li>${h}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+
+                    ${priceCalendarPackages.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Pricing (${priceCalendarPackages.length} packages)</h3>
+                            <div class="package-grid">
+                                ${priceCalendarPackages.map(pkg => `
+                                    <div class="package-card">
+                                        <div class="package-name">${pkg.packageName || 'Unnamed Package'}</div>
+                                        <div class="package-price">${pkg.priceInfo?.price ? '₹' + pkg.priceInfo.price : 'Price not available'}</div>
+                                        <div style="margin-top: 10px; font-size: 0.85rem; color: #666;">
+                                            <div>Min: ${pkg.minPackageSaleCount || 1} people</div>
+                                            <div>Max: ${pkg.maxPackageSaleCount || '-'} people</div>
+                                            <div>Book by: ${pkg.advancedBookingDays || 0} days before</div>
+                                            <div>Price unit: ${pkg.priceInfo?.priceUnit || 'person'}</div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${mainPackages.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Package Options (${mainPackages.length})</h3>
+                            <div class="package-grid">
+                                ${mainPackages.map(pkg => `
+                                    <div class="package-card">
+                                        <div class="package-name">${pkg.packageName || 'Unnamed Package'}</div>
+                                        <div class="package-price">${pkg.highLights || ''}</div>
+                                        ${pkg.clauseInfos && pkg.clauseInfos.length > 0 ? `
+                                            <div style="margin-top: 10px; font-size: 0.85rem; color: #666;">
+                                                ${pkg.clauseInfos[0].clauseContents && pkg.clauseInfos[0].clauseContents[0] ?
+                                                    pkg.clauseInfos[0].clauseContents[0].items?.join('<br>') || '' : ''}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${refundPolicy && Object.keys(refundPolicy).length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Refund Policy</h3>
+                            <div class="refund-box">
+                                <div><strong>${refundPolicy.bestRefundLabel || refundPolicy.refundLabel || ''}</strong></div>
+                                ${refundPolicy.contents && refundPolicy.contents.length > 0 ? `
+                                    <ul style="margin-top: 10px; padding-left: 20px;">
+                                        ${refundPolicy.contents.map(c => `<li>${c.value}</li>`).join('')}
+                                    </ul>
+                                ` : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${featureTags.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">Feature Tags</h3>
+                            <div class="tags">
+                                ${featureTags.map(tag => `
+                                    <span class="tag ${tag.name === 'No Shopping' ? 'highlight' : ''}">${tag.name || 'Unknown'}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${viewTags.length > 0 ? `
+                        <div class="section">
+                            <h3 class="section-title">View Tags</h3>
+                            <div class="tags">
+                                ${viewTags.map(tag => `<span class="tag">${tag.name}</span>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="section">
+                        <h3 class="section-title">Additional Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-label">Sales Volume</div>
+                                <div class="info-value">${tour.sales_volume?.monthlySales || 'N/A'}/month</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Vendor</div>
+                                <div class="info-value">${tour.vendor_info?.vendorName || 'N/A'}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Price Unit</div>
+                                <div class="info-value">${priceInfo.priceUnit || 'N/A'}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Service Languages</div>
+                                <div class="info-value">
+                                    ${tour.category_property?.properties?.[0]?.propValues?.map(p => p.value).join(', ') || 'N/A'}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        loadAllCities();
+    </script>
+</body>
+</html>
