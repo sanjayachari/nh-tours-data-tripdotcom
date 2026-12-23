@@ -14,7 +14,7 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
             background: #f5f5f5;
-            padding: 20px;
+            padding: 10px;
         }
 
         .container {
@@ -25,37 +25,63 @@
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px;
+            padding: 20px;
             border-radius: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             text-align: center;
         }
 
         .header h1 {
             margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (min-width: 768px) {
+            .header p {
+                font-size: 1rem;
+            }
         }
 
         .city-nav {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
-            margin-top: 20px;
-            padding: 15px;
+            gap: 10px;
+            margin-top: 15px;
+            padding: 10px;
             background: rgba(255,255,255,0.2);
             border-radius: 10px;
+            flex-wrap: wrap;
         }
 
         .nav-btn {
-            padding: 12px 30px;
+            padding: 10px 20px;
             background: white;
             color: #667eea;
             border: none;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .nav-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
         }
 
         .nav-btn:hover:not(:disabled) {
@@ -69,59 +95,108 @@
         }
 
         .current-city {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 700;
-            min-width: 200px;
+            min-width: 150px;
             text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .current-city {
+                font-size: 1.3rem;
+                min-width: 200px;
+            }
         }
 
         .tour-nav {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 15px;
-            margin-top: 15px;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 768px) {
+            .tour-nav {
+                gap: 15px;
+                margin-top: 15px;
+            }
         }
 
         .tour-counter {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .tour-counter {
+                gap: 10px;
+                font-size: 1rem;
+            }
         }
 
         .tour-card {
             background: white;
             border-radius: 20px;
             overflow: hidden;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
 
         .tour-header {
-            padding: 30px;
+            padding: 20px;
             border-bottom: 1px solid #eee;
         }
 
+        @media (min-width: 768px) {
+            .tour-header {
+                padding: 30px;
+            }
+        }
+
         .tour-title {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             font-weight: 700;
             color: #333;
             margin-bottom: 15px;
             line-height: 1.3;
         }
 
+        @media (min-width: 768px) {
+            .tour-title {
+                font-size: 1.5rem;
+            }
+        }
+
         .tour-meta {
             display: flex;
-            gap: 25px;
+            gap: 15px;
             flex-wrap: wrap;
             color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .tour-meta {
+                gap: 25px;
+                font-size: 0.9rem;
+            }
         }
 
         .meta-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 5px;
+        }
+
+        @media (min-width: 768px) {
+            .meta-item {
+                gap: 8px;
+            }
         }
 
         .meta-label {
@@ -134,8 +209,14 @@
         }
 
         .section {
-            padding: 25px 30px;
+            padding: 20px;
             border-bottom: 1px solid #eee;
+        }
+
+        @media (min-width: 768px) {
+            .section {
+                padding: 25px 30px;
+            }
         }
 
         .section:last-child {
@@ -143,16 +224,29 @@
         }
 
         .section-title {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: #333;
             margin-bottom: 15px;
         }
 
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 1.2rem;
+            }
+        }
+
         .image-gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .image-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
         }
 
         .gallery-item {
@@ -170,15 +264,28 @@
 
         .package-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .package-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 15px;
+            }
         }
 
         .package-card {
             background: #f9f9f9;
-            padding: 20px;
+            padding: 15px;
             border-radius: 12px;
             border: 2px solid #e0e0e0;
+        }
+
+        @media (min-width: 768px) {
+            .package-card {
+                padding: 20px;
+            }
         }
 
         .package-card:hover {
@@ -189,62 +296,120 @@
             font-weight: 600;
             color: #333;
             margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            .package-name {
+                font-size: 1rem;
+            }
         }
 
         .package-price {
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 700;
             color: #667eea;
         }
 
+        @media (min-width: 768px) {
+            .package-price {
+                font-size: 1.3rem;
+            }
+        }
+
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .info-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+            }
         }
 
         .info-item {
             background: #f9f9f9;
-            padding: 15px;
+            padding: 12px;
             border-radius: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .info-item {
+                padding: 15px;
+            }
         }
 
         .info-label {
             font-weight: 600;
             color: #666;
             margin-bottom: 5px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .info-value {
             color: #333;
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .info-value {
+                font-size: 1rem;
+            }
         }
 
         .refund-box {
             background: #fff3cd;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             border-left: 4px solid #ffc107;
         }
 
+        @media (min-width: 768px) {
+            .refund-box {
+                padding: 20px;
+            }
+        }
+
         .no-data {
             text-align: center;
-            padding: 60px;
+            padding: 40px;
             color: #666;
+        }
+
+        @media (min-width: 768px) {
+            .no-data {
+                padding: 60px;
+            }
         }
 
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .tags {
+                gap: 10px;
+            }
         }
 
         .tag {
             background: #e3f2fd;
             color: #1976d2;
-            padding: 8px 16px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 768px) {
+            .tag {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
         }
 
         .tag.highlight {
@@ -254,44 +419,75 @@
 
         .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .stats {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+                margin-bottom: 30px;
+            }
         }
 
         .stat-card {
             background: white;
-            padding: 20px;
+            padding: 15px;
             border-radius: 10px;
             text-align: center;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
+        @media (min-width: 768px) {
+            .stat-card {
+                padding: 20px;
+            }
+        }
+
         .stat-value {
-            font-size: 2rem;
+            font-size: 1.5rem;
             font-weight: 700;
             color: #667eea;
         }
 
+        @media (min-width: 768px) {
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+
         .stat-label {
             color: #666;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
         }
 
-        .status-success {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid #c3e6cb;
+        @media (min-width: 768px) {
+            .stat-label {
+                font-size: 0.9rem;
+            }
         }
 
-        .status-error {
-            background: #f8d7da;
-            color: #721c24;
-            padding: 15px;
-            border-radius: 10px;
-            border: 1px solid #f5c6cb;
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
@@ -302,106 +498,100 @@
             <p>Complete tour data across all cities</p>
             
             <div class="city-nav">
-                <button class="nav-btn" id="prevCityBtn" onclick="prevCity()">← Previous City</button>
+                <button class="nav-btn" id="prevCityBtn" onclick="prevCity()">← Prev</button>
                 <div class="current-city" id="currentCityName">Loading...</div>
-                <button class="nav-btn" id="nextCityBtn" onclick="nextCity()">Next City →</button>
+                <button class="nav-btn" id="nextCityBtn" onclick="nextCity()">Next →</button>
             </div>
             
             <div class="tour-nav">
-                <button class="nav-btn" id="prevTourBtn" onclick="prevTour()">← Previous Tour</button>
+                <button class="nav-btn" id="prevTourBtn" onclick="prevTour()">← Prev Tour</button>
                 <div class="tour-counter">
                     <span>Tour:</span>
                     <span id="currentTour">1</span> / <span id="totalTours">0</span>
                 </div>
                 <button class="nav-btn" id="nextTourBtn" onclick="nextTour()">Next Tour →</button>
             </div>
-
-            <div style="margin-top: 15px; display: flex; justify-content: center; gap: 15px;">
-                <button class="nav-btn" id="showDeletedBtn" onclick="toggleDeleted()" style="background: #fff3cd; color: #856404;">🗑️ Show Deleted Tours</button>
-                <button class="nav-btn" id="deleteBtn" onclick="deleteCurrentTour()" style="background: #f44336; color: white; font-size: 1.1rem; padding: 15px 40px;">🗑️ DELETE THIS TOUR</button>
-            </div>
         </div>
 
         <div class="stats" id="stats"></div>
-        <div id="status" style="text-align: center; padding: 15px; margin-bottom: 20px; display: none;"></div>
         <div id="content"></div>
-        <div id="deletedContent" style="display: none;"></div>
     </div>
 
     <script>
         let ALL_CITIES = {};
-        let cityNames = [];
+        let cityNames = [
+            'delhi',
+            'agra',
+            'mumbai',
+            'jaipur',
+            'goa',
+            'bangalore',
+            'kerala',
+            'rajasthan',
+            'varanasi',
+            'udaipur',
+            'rishikesh',
+            'jaisalmer',
+            'hyderabad',
+            'chennai',
+            'kolkata',
+            'amritsar',
+            'leh',
+            'mysore',
+            'ahmedabad'
+        ];
         let currentCityIndex = 0;
         let currentTourIndex = 0;
-        let showingDeleted = false;
-        let deletedTours = [];
-
-        async function loadAllCities() {
-            // Don't load all cities at once - just load city names
-            // City data will be loaded on demand when selecting a city
-            cityNames = [
-                'delhi',
-                'agra',
-                'mumbai',
-                'jaipur',
-                'goa',
-                'bangalore',
-                'kerala',
-                'rajasthan',
-                'varanasi',
-                'udaipur',
-                'rishikesh',
-                'jaisalmer',
-                'hyderabad',
-                'chennai',
-                'kolkata',
-                'amritsar',
-                'leh',
-                'mysore',
-                'ahmedabad'
-            ];
-
-            // Load first city data immediately
-            await loadCityData(cityNames[0]);
-            updateUI();
-        }
 
         async function loadCityData(cityName) {
-            if (ALL_CITIES[cityName] && !showingDeleted) {
-                return; // Already loaded
+            if (ALL_CITIES[cityName]) {
+                return ALL_CITIES[cityName];
             }
 
-            document.getElementById('content').innerHTML = '<div class="no-data">Loading ' + cityName + '...</div>';
+            document.getElementById('content').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>Loading ${cityName.charAt(0).toUpperCase() + cityName.slice(1)}...</div>
+                </div>
+            `;
 
-            try {
-                const response = await fetch('/api/city/' + cityName);
-                const data = await response.json();
-                
-                ALL_CITIES[cityName] = data.tours;
-                deletedTours = data.deleted || [];
-                
-                console.log(`Loaded ${cityName}: ${data.tours.length} tours, ${data.deleted_count} deleted`);
-            } catch (e) {
-                console.log('Could not load:', cityName, e);
-                ALL_CITIES[cityName] = [];
-                deletedTours = [];
-            }
-        }
+            let tours = [];
 
-        async function loadDeletedTours(cityName) {
-            try {
-                const response = await fetch('/api/city/' + cityName + '/deleted');
-                deletedTours = await response.json();
-                console.log(`Loaded ${deletedTours.length} deleted tours for ${cityName}`);
-            } catch (e) {
-                console.log('Could not load deleted tours:', cityName, e);
-                deletedTours = [];
+            // Try loading from split files first (for delhi and agra)
+            if (cityName === 'delhi' || cityName === 'agra') {
+                for (let i = 1; i <= 3; i++) {
+                    try {
+                        const response = await fetch(`scrap_done/${cityName}_tours_part${i}.json`);
+                        if (response.ok) {
+                            const partData = await response.json();
+                            tours = tours.concat(partData);
+                        }
+                    } catch (e) {
+                        console.log(`Could not load part ${i} for ${cityName}`);
+                    }
+                }
             }
+
+            // If no split files or empty, try single file
+            if (tours.length === 0) {
+                try {
+                    const response = await fetch(`scrap_done/${cityName}_tours.json`);
+                    if (response.ok) {
+                        tours = await response.json();
+                    }
+                } catch (e) {
+                    console.log(`Could not load ${cityName}_tours.json`);
+                }
+            }
+
+            ALL_CITIES[cityName] = tours;
+            console.log(`Loaded ${cityName}: ${tours.length} tours`);
+            return tours;
         }
 
         function updateUI() {
             const cityName = cityNames[currentCityIndex];
-            const cityData = showingDeleted ? deletedTours : (ALL_CITIES[cityName] || []);
+            const cityData = ALL_CITIES[cityName] || [];
             
             document.getElementById('currentCityName').textContent = cityName.charAt(0).toUpperCase() + cityName.slice(1);
             
@@ -410,22 +600,20 @@
             document.getElementById('nextCityBtn').disabled = currentCityIndex === cityNames.length - 1;
             
             // Update tour nav buttons
-            document.getElementById('prevTourBtn').disabled = currentTourIndex === 0;
-            document.getElementById('nextTourBtn').disabled = currentTourIndex === cityData.length - 1;
-            document.getElementById('currentTour').textContent = currentTourIndex + 1;
+            document.getElementById('prevTourBtn').disabled = currentTourIndex === 0 || cityData.length === 0;
+            document.getElementById('nextTourBtn').disabled = currentTourIndex >= cityData.length - 1 || cityData.length === 0;
+            document.getElementById('currentTour').textContent = cityData.length > 0 ? currentTourIndex + 1 : 0;
             document.getElementById('totalTours').textContent = cityData.length;
-            
-            // Update deleted button
-            document.getElementById('showDeletedBtn').textContent = showingDeleted ? '📋 Show Active Tours' : '🗑️ Show Deleted Tours';
-            
-            // Show/hide delete button based on view
-            document.getElementById('deleteBtn').style.display = showingDeleted ? 'none' : 'inline-block';
             
             // Render stats
             renderStats();
             
             // Render current tour
-            renderTour(cityData[currentTourIndex]);
+            if (cityData.length > 0) {
+                renderTour(cityData[currentTourIndex]);
+            } else {
+                document.getElementById('content').innerHTML = '<div class="no-data">No tour data available for this city</div>';
+            }
         }
 
         function renderStats() {
@@ -452,15 +640,15 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${totalTours}</div>
-                    <div class="stat-label">Total Tours (Loaded)</div>
+                    <div class="stat-label">Total Tours</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${totalImages}</div>
-                    <div class="stat-label">Total Images (Loaded)</div>
+                    <div class="stat-label">Total Images</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${totalPackages}</div>
-                    <div class="stat-label">Total Packages (Loaded)</div>
+                    <div class="stat-label">Total Packages</div>
                 </div>
             `;
         }
@@ -469,7 +657,6 @@
             if (currentCityIndex > 0) {
                 currentCityIndex--;
                 currentTourIndex = 0;
-                showingDeleted = false;
                 await loadCityData(cityNames[currentCityIndex]);
                 updateUI();
             }
@@ -479,7 +666,6 @@
             if (currentCityIndex < cityNames.length - 1) {
                 currentCityIndex++;
                 currentTourIndex = 0;
-                showingDeleted = false;
                 await loadCityData(cityNames[currentCityIndex]);
                 updateUI();
             }
@@ -494,98 +680,10 @@
 
         function nextTour() {
             const cityName = cityNames[currentCityIndex];
-            const cityData = showingDeleted ? deletedTours : (ALL_CITIES[cityName] || []);
+            const cityData = ALL_CITIES[cityName] || [];
             if (currentTourIndex < cityData.length - 1) {
                 currentTourIndex++;
                 updateUI();
-            }
-        }
-
-        async function toggleDeleted() {
-            showingDeleted = !showingDeleted;
-            currentTourIndex = 0;
-            
-            if (showingDeleted) {
-                await loadDeletedTours(cityNames[currentCityIndex]);
-            }
-            
-            updateUI();
-        }
-
-        function showStatus(message, isError = false) {
-            const statusDiv = document.getElementById('status');
-            statusDiv.textContent = message;
-            statusDiv.className = isError ? 'status-error' : 'status-success';
-            statusDiv.style.display = 'block';
-            
-            setTimeout(() => {
-                statusDiv.style.display = 'none';
-            }, 3000);
-        }
-
-        async function deleteCurrentTour() {
-            const cityName = cityNames[currentCityIndex];
-            const cityData = ALL_CITIES[cityName] || [];
-            
-            if (currentTourIndex >= cityData.length) {
-                showStatus('No tour to delete', true);
-                return;
-            }
-            
-            const tour = cityData[currentTourIndex];
-            const tourId = tour.product_id;
-            
-            try {
-                const response = await fetch('/api/city/' + cityName + '/delete', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ tour_id: tourId })
-                });
-                
-                const result = await response.json();
-                
-                if (result.success) {
-                    showStatus('Tour deleted successfully!');
-                    // Reload city data
-                    await loadCityData(cityName);
-                    // Keep currentTourIndex at same position, adjust if needed
-                    const newCityData = ALL_CITIES[cityName] || [];
-                    if (currentTourIndex >= newCityData.length && newCityData.length > 0) {
-                        currentTourIndex = newCityData.length - 1;
-                    }
-                    updateUI();
-                } else {
-                    showStatus('Error: ' + result.error, true);
-                }
-            } catch (e) {
-                showStatus('Error deleting tour: ' + e, true);
-            }
-        }
-
-        async function restoreTour(tourId) {
-            const cityName = cityNames[currentCityIndex];
-            
-            try {
-                const response = await fetch('/api/city/' + cityName + '/restore', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ tour_id: tourId })
-                });
-                
-                const result = await response.json();
-                
-                if (result.success) {
-                    showStatus('Tour restored successfully!');
-                    // Reload deleted and active data
-                    await loadCityData(cityName);
-                    await loadDeletedTours(cityName);
-                    currentTourIndex = 0;
-                    updateUI();
-                } else {
-                    showStatus('Error: ' + result.error, true);
-                }
-            } catch (e) {
-                showStatus('Error restoring tour: ' + e, true);
             }
         }
 
@@ -655,11 +753,6 @@
                                 <span class="rating">${tour.average_score || 'N/A'}</span>
                             </div>
                         </div>
-                        ${showingDeleted ? `
-                            <div style="margin-top: 15px;">
-                                <button class="nav-btn" onclick="restoreTour('${tour.product_id}')" style="background: #4caf50; color: white; font-size: 1.1rem; padding: 15px 40px;">♻️ RESTORE THIS TOUR</button>
-                            </div>
-                        ` : ''}
                     </div>
 
                     ${productDescription ? `
@@ -833,8 +926,6 @@
             `;
         }
 
-        loadAllCities();
-
         // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
@@ -843,13 +934,14 @@
             } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
                 e.preventDefault();
                 nextTour();
-            } else if (e.key === ' ') {
-                e.preventDefault();
-                if (!showingDeleted) {
-                    deleteCurrentTour();
-                }
             }
         });
+
+        // Initialize
+        (async function init() {
+            await loadCityData(cityNames[0]);
+            updateUI();
+        })();
     </script>
 </body>
 </html>
