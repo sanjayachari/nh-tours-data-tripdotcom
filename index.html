@@ -750,7 +750,7 @@
                             </div>
                             <div class="meta-item">
                                 <span class="meta-label">Rating:</span>
-                                <span class="rating">${tour.average_score || 'N/A'}</span>
+                                <span class="rating">${tour.average_score || tour.score || tour.review_score || tour.rating || 'N/A'}</span>
                             </div>
                         </div>
                     </div>
