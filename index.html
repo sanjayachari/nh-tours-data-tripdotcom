@@ -277,6 +277,22 @@
             color: #666;
             font-size: 0.9rem;
         }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #f5c6cb;
+        }
     </style>
 </head>
 <body>
@@ -299,10 +315,17 @@
                 </div>
                 <button class="nav-btn" id="nextTourBtn" onclick="nextTour()">Next Tour →</button>
             </div>
+
+            <div style="margin-top: 15px; display: flex; justify-content: center; gap: 15px;">
+                <button class="nav-btn" id="showDeletedBtn" onclick="toggleDeleted()" style="background: #fff3cd; color: #856404;">🗑️ Show Deleted Tours</button>
+                <button class="nav-btn" id="deleteBtn" onclick="deleteCurrentTour()" style="background: #f44336; color: white; font-size: 1.1rem; padding: 15px 40px;">🗑️ DELETE THIS TOUR</button>
+            </div>
         </div>
 
         <div class="stats" id="stats"></div>
+        <div id="status" style="text-align: center; padding: 15px; margin-bottom: 20px; display: none;"></div>
         <div id="content"></div>
+        <div id="deletedContent" style="display: none;"></div>
     </div>
 
     <script>
@@ -310,57 +333,75 @@
         let cityNames = [];
         let currentCityIndex = 0;
         let currentTourIndex = 0;
+        let showingDeleted = false;
+        let deletedTours = [];
 
         async function loadAllCities() {
-            const cityFiles = [
-                { name: 'delhi', files: ['delhi_tours_part1.json', 'delhi_tours_part2.json', 'delhi_tours_part3.json'] },
-                { name: 'agra', files: ['agra_tours_part1.json', 'agra_tours_part2.json', 'agra_tours_part3.json'] },
-                { name: 'mumbai', files: ['mumbai_tours.json'] },
-                { name: 'jaipur', files: ['jaipur_tours.json'] },
-                { name: 'goa', files: ['goa_tours.json'] },
-                { name: 'bangalore', files: ['bangalore_tours.json'] },
-                { name: 'kerala', files: ['kerala_tours.json'] },
-                { name: 'rajasthan', files: ['rajasthan_tours.json'] },
-                { name: 'varanasi', files: ['varanasi_tours.json'] },
-                { name: 'udaipur', files: ['udaipur_tours.json'] },
-                { name: 'rishikesh', files: ['rishikesh_tours.json'] },
-                { name: 'jaisalmer', files: ['jaisalmer_tours.json'] },
-                { name: 'hyderabad', files: ['hyderabad_tours.json'] },
-                { name: 'chennai', files: ['chennai_tours.json'] },
-                { name: 'kolkata', files: ['kolkata_tours.json'] },
-                { name: 'amritsar', files: ['amritsar_tours.json'] },
-                { name: 'leh', files: ['leh_tours.json'] },
-                { name: 'mysore', files: ['mysore_tours.json'] },
-                { name: 'ahmedabad', files: ['ahmedabad_tours.json'] }
+            // Don't load all cities at once - just load city names
+            // City data will be loaded on demand when selecting a city
+            cityNames = [
+                'delhi',
+                'agra',
+                'mumbai',
+                'jaipur',
+                'goa',
+                'bangalore',
+                'kerala',
+                'rajasthan',
+                'varanasi',
+                'udaipur',
+                'rishikesh',
+                'jaisalmer',
+                'hyderabad',
+                'chennai',
+                'kolkata',
+                'amritsar',
+                'leh',
+                'mysore',
+                'ahmedabad'
             ];
 
-            for (const city of cityFiles) {
-                try {
-                    let combinedData = [];
-                    for (const file of city.files) {
-                        const response = await fetch('scrap_done/' + file);
-                        const data = await response.json();
-                        combinedData = combinedData.concat(data);
-                    }
-                    ALL_CITIES[city.name] = combinedData;
-                    cityNames.push(city.name);
-                    console.log(`Loaded ${city.name}: ${combinedData.length} tours`);
-                } catch (e) {
-                    console.log('Could not load:', city.name, e);
-                }
-            }
-
-            if (cityNames.length === 0) {
-                document.getElementById('content').innerHTML = '<div class="no-data">No city data found in scrap_done/ folder</div>';
-                return;
-            }
-
+            // Load first city data immediately
+            await loadCityData(cityNames[0]);
             updateUI();
+        }
+
+        async function loadCityData(cityName) {
+            if (ALL_CITIES[cityName] && !showingDeleted) {
+                return; // Already loaded
+            }
+
+            document.getElementById('content').innerHTML = '<div class="no-data">Loading ' + cityName + '...</div>';
+
+            try {
+                const response = await fetch('/api/city/' + cityName);
+                const data = await response.json();
+                
+                ALL_CITIES[cityName] = data.tours;
+                deletedTours = data.deleted || [];
+                
+                console.log(`Loaded ${cityName}: ${data.tours.length} tours, ${data.deleted_count} deleted`);
+            } catch (e) {
+                console.log('Could not load:', cityName, e);
+                ALL_CITIES[cityName] = [];
+                deletedTours = [];
+            }
+        }
+
+        async function loadDeletedTours(cityName) {
+            try {
+                const response = await fetch('/api/city/' + cityName + '/deleted');
+                deletedTours = await response.json();
+                console.log(`Loaded ${deletedTours.length} deleted tours for ${cityName}`);
+            } catch (e) {
+                console.log('Could not load deleted tours:', cityName, e);
+                deletedTours = [];
+            }
         }
 
         function updateUI() {
             const cityName = cityNames[currentCityIndex];
-            const cityData = ALL_CITIES[cityName];
+            const cityData = showingDeleted ? deletedTours : (ALL_CITIES[cityName] || []);
             
             document.getElementById('currentCityName').textContent = cityName.charAt(0).toUpperCase() + cityName.slice(1);
             
@@ -374,6 +415,12 @@
             document.getElementById('currentTour').textContent = currentTourIndex + 1;
             document.getElementById('totalTours').textContent = cityData.length;
             
+            // Update deleted button
+            document.getElementById('showDeletedBtn').textContent = showingDeleted ? '📋 Show Active Tours' : '🗑️ Show Deleted Tours';
+            
+            // Show/hide delete button based on view
+            document.getElementById('deleteBtn').style.display = showingDeleted ? 'none' : 'inline-block';
+            
             // Render stats
             renderStats();
             
@@ -386,46 +433,54 @@
             let totalTours = 0;
             let totalImages = 0;
             let totalPackages = 0;
+            let loadedCities = 0;
             
             for (const cityName of cityNames) {
-                const cityData = ALL_CITIES[cityName];
-                totalTours += cityData.length;
-                totalImages += cityData.reduce((sum, tour) => sum + (tour.images?.length || 0), 0);
-                totalPackages += cityData.reduce((sum, tour) => sum + (tour.packages?.length || 0), 0);
+                if (ALL_CITIES[cityName]) {
+                    const cityData = ALL_CITIES[cityName];
+                    totalTours += cityData.length;
+                    totalImages += cityData.reduce((sum, tour) => sum + (tour.images?.length || 0), 0);
+                    totalPackages += cityData.reduce((sum, tour) => sum + (tour.packages?.length || 0), 0);
+                    loadedCities++;
+                }
             }
 
             stats.innerHTML = `
                 <div class="stat-card">
-                    <div class="stat-value">${cityNames.length}</div>
-                    <div class="stat-label">Cities</div>
+                    <div class="stat-value">${loadedCities}/${cityNames.length}</div>
+                    <div class="stat-label">Cities Loaded</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${totalTours}</div>
-                    <div class="stat-label">Total Tours</div>
+                    <div class="stat-label">Total Tours (Loaded)</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${totalImages}</div>
-                    <div class="stat-label">Total Images</div>
+                    <div class="stat-label">Total Images (Loaded)</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-value">${totalPackages}</div>
-                    <div class="stat-label">Total Packages</div>
+                    <div class="stat-label">Total Packages (Loaded)</div>
                 </div>
             `;
         }
 
-        function prevCity() {
+        async function prevCity() {
             if (currentCityIndex > 0) {
                 currentCityIndex--;
                 currentTourIndex = 0;
+                showingDeleted = false;
+                await loadCityData(cityNames[currentCityIndex]);
                 updateUI();
             }
         }
 
-        function nextCity() {
+        async function nextCity() {
             if (currentCityIndex < cityNames.length - 1) {
                 currentCityIndex++;
                 currentTourIndex = 0;
+                showingDeleted = false;
+                await loadCityData(cityNames[currentCityIndex]);
                 updateUI();
             }
         }
@@ -439,10 +494,98 @@
 
         function nextTour() {
             const cityName = cityNames[currentCityIndex];
-            const cityData = ALL_CITIES[cityName];
+            const cityData = showingDeleted ? deletedTours : (ALL_CITIES[cityName] || []);
             if (currentTourIndex < cityData.length - 1) {
                 currentTourIndex++;
                 updateUI();
+            }
+        }
+
+        async function toggleDeleted() {
+            showingDeleted = !showingDeleted;
+            currentTourIndex = 0;
+            
+            if (showingDeleted) {
+                await loadDeletedTours(cityNames[currentCityIndex]);
+            }
+            
+            updateUI();
+        }
+
+        function showStatus(message, isError = false) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = message;
+            statusDiv.className = isError ? 'status-error' : 'status-success';
+            statusDiv.style.display = 'block';
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        }
+
+        async function deleteCurrentTour() {
+            const cityName = cityNames[currentCityIndex];
+            const cityData = ALL_CITIES[cityName] || [];
+            
+            if (currentTourIndex >= cityData.length) {
+                showStatus('No tour to delete', true);
+                return;
+            }
+            
+            const tour = cityData[currentTourIndex];
+            const tourId = tour.product_id;
+            
+            try {
+                const response = await fetch('/api/city/' + cityName + '/delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tour_id: tourId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStatus('Tour deleted successfully!');
+                    // Reload city data
+                    await loadCityData(cityName);
+                    // Keep currentTourIndex at same position, adjust if needed
+                    const newCityData = ALL_CITIES[cityName] || [];
+                    if (currentTourIndex >= newCityData.length && newCityData.length > 0) {
+                        currentTourIndex = newCityData.length - 1;
+                    }
+                    updateUI();
+                } else {
+                    showStatus('Error: ' + result.error, true);
+                }
+            } catch (e) {
+                showStatus('Error deleting tour: ' + e, true);
+            }
+        }
+
+        async function restoreTour(tourId) {
+            const cityName = cityNames[currentCityIndex];
+            
+            try {
+                const response = await fetch('/api/city/' + cityName + '/restore', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tour_id: tourId })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showStatus('Tour restored successfully!');
+                    // Reload deleted and active data
+                    await loadCityData(cityName);
+                    await loadDeletedTours(cityName);
+                    currentTourIndex = 0;
+                    updateUI();
+                } else {
+                    showStatus('Error: ' + result.error, true);
+                }
+            } catch (e) {
+                showStatus('Error restoring tour: ' + e, true);
             }
         }
 
@@ -512,6 +655,11 @@
                                 <span class="rating">${tour.average_score || 'N/A'}</span>
                             </div>
                         </div>
+                        ${showingDeleted ? `
+                            <div style="margin-top: 15px;">
+                                <button class="nav-btn" onclick="restoreTour('${tour.product_id}')" style="background: #4caf50; color: white; font-size: 1.1rem; padding: 15px 40px;">♻️ RESTORE THIS TOUR</button>
+                            </div>
+                        ` : ''}
                     </div>
 
                     ${productDescription ? `
@@ -686,6 +834,22 @@
         }
 
         loadAllCities();
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+                e.preventDefault();
+                prevTour();
+            } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+                e.preventDefault();
+                nextTour();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                if (!showingDeleted) {
+                    deleteCurrentTour();
+                }
+            }
+        });
     </script>
 </body>
 </html>
